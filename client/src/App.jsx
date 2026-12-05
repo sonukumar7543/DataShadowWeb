@@ -8,10 +8,10 @@ import { ReconstructedOutputPanel } from './components/ReconstructedOutputPanel.
 import { useDataShadow } from './hooks/useDataShadow.js';
 
 const BANNER_STYLES = {
-  emerald: 'border-emerald-500/40 bg-slate-900 text-slate-100',
-  amber: 'border-slate-700 bg-slate-900 text-slate-100',
-  rose: 'border-slate-700 bg-slate-900 text-slate-100',
-  sky: 'border-slate-700 bg-slate-900 text-slate-100',
+  emerald: 'border-emerald-500/40 bg-emerald-500/10 text-emerald-200',
+  amber: 'border-slate-700 bg-slate-900 text-slate-200',
+  rose: 'border-rose-500/40 bg-rose-500/15 text-rose-200',
+  sky: 'border-slate-700 bg-slate-900 text-slate-200',
 };
 
 export function App() {
@@ -86,21 +86,27 @@ export function App() {
                 </div>
                 <div className="grid grid-cols-1 gap-3 text-xs text-slate-300 md:grid-cols-3">
                   <div className="rounded-xl border border-slate-800 bg-slate-950 p-3.5">
-                    <div className="font-semibold text-slate-100">1. Enter or pick a profile (Left)</div>
+                    <div className="font-semibold text-rose-300">
+                      1. Enter or pick a profile (Left)
+                    </div>
                     <p className="mt-1.5 leading-relaxed text-slate-400">
                       Your name, ID, email, phone, and exact income stay on your device. Try typing
                       an email or phone number into Notes to see it get flagged automatically.
                     </p>
                   </div>
                   <div className="rounded-xl border border-slate-800 bg-slate-950 p-3.5">
-                    <div className="font-semibold text-slate-100">2. Click &ldquo;Check My Plan&rdquo; (Middle)</div>
+                    <div className="font-semibold text-emerald-300">
+                      2. Click &ldquo;Check My Plan&rdquo; (Middle)
+                    </div>
                     <p className="mt-1.5 leading-relaxed text-slate-400">
                       Your browser calculates your credit score and debt ratio locally, hides exact
                       numbers into safe ranges, and blocks any private data from leaving.
                     </p>
                   </div>
                   <div className="rounded-xl border border-slate-800 bg-slate-950 p-3.5">
-                    <div className="font-semibold text-slate-100">3. View Plan &amp; Server Proof (Right)</div>
+                    <div className="font-semibold text-emerald-300">
+                      3. View Plan &amp; Server Proof (Right)
+                    </div>
                     <p className="mt-1.5 leading-relaxed text-slate-400">
                       Get your exact monthly loan payment built on your device, and open{' '}
                       <strong className="text-slate-200">What Server Saw</strong> to verify zero
@@ -123,9 +129,9 @@ export function App() {
 
         {statusBanner && (
           <div
-            className={`rounded-xl border border-l-4 px-4 py-3 text-sm font-medium ${
+            className={`rounded-xl border px-4 py-3 text-sm font-medium ${
               BANNER_STYLES[statusBanner.tone]
-            } ${statusBanner.tone === 'emerald' ? 'border-l-emerald-400' : 'border-l-slate-400'}`}
+            }`}
           >
             {statusBanner.text}
           </div>

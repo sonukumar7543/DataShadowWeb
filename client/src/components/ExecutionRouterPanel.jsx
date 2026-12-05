@@ -9,11 +9,23 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 
-const TARGET_LABELS = {
-  LOCAL_ONLY: 'Runs on Your Device',
-  TRANSFORM_THEN_REMOTE: 'Safe Summary to Server',
-  REMOTE_ONLY: 'Server Only',
-  OFFLINE_DEFERRED: 'Saved Offline for Later',
+const TARGET_BADGE = {
+  LOCAL_ONLY: {
+    label: 'Runs on Your Device',
+    style: 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300',
+  },
+  TRANSFORM_THEN_REMOTE: {
+    label: 'Safe Summary to Server',
+    style: 'border-emerald-500/30 bg-emerald-500/10 text-emerald-200',
+  },
+  REMOTE_ONLY: {
+    label: 'Server Only',
+    style: 'border-slate-700 bg-slate-900 text-slate-300',
+  },
+  OFFLINE_DEFERRED: {
+    label: 'Saved Offline for Later',
+    style: 'border-slate-700 bg-slate-900 text-slate-300',
+  },
 };
 
 const FRIENDLY_LABELS = {
@@ -73,7 +85,7 @@ export function ExecutionRouterPanel({
             onClick={() => setViewMode('SIMPLE')}
             className={`rounded-md px-2.5 py-1 text-xs font-medium transition ${
               viewMode === 'SIMPLE'
-                ? 'bg-slate-100 text-slate-950'
+                ? 'bg-emerald-500/20 text-emerald-300'
                 : 'text-slate-400 hover:text-slate-200'
             }`}
           >
@@ -84,7 +96,7 @@ export function ExecutionRouterPanel({
             onClick={() => setViewMode('JSON')}
             className={`rounded-md px-2.5 py-1 text-xs font-medium transition ${
               viewMode === 'JSON'
-                ? 'bg-slate-100 text-slate-950'
+                ? 'bg-emerald-500/20 text-emerald-300'
                 : 'text-slate-400 hover:text-slate-200'
             }`}
           >
@@ -110,7 +122,7 @@ export function ExecutionRouterPanel({
             className="rounded-xl border border-slate-800 bg-slate-950 p-3"
           >
             <div className="text-[11px] text-slate-400">Device Score</div>
-            <div className="mt-1 font-mono text-sm font-bold text-slate-100">
+            <div className="mt-1 font-mono text-sm font-bold text-emerald-400">
               {localMetrics.localCreditScore}/850
             </div>
           </div>
@@ -128,7 +140,7 @@ export function ExecutionRouterPanel({
             className="rounded-xl border border-slate-800 bg-slate-950 p-3"
           >
             <div className="text-[11px] text-slate-400">Fields Hidden</div>
-            <div className="mt-1 font-mono text-sm font-bold text-emerald-400">
+            <div className="mt-1 font-mono text-sm font-bold text-rose-300">
               {minimizationStats?.fieldsStrippedCount ?? 0} /{' '}
               {minimizationStats?.fieldsRawCount ?? 16}
             </div>
@@ -137,46 +149,46 @@ export function ExecutionRouterPanel({
 
         {/* Firewall Violation Test Card */}
         {firewallTestResult.status === 'BLOCKED_AS_EXPECTED' && (
-          <div className="rounded-xl border border-emerald-500/40 bg-slate-950 p-3.5">
+          <div className="rounded-xl border border-rose-500/40 bg-rose-950/25 p-3.5">
             <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-100">
-                <ShieldBan className="h-4 w-4 text-emerald-400" />
+              <div className="flex items-center gap-1.5 text-xs font-semibold text-rose-200">
+                <ShieldBan className="h-4 w-4 text-rose-400" />
                 Privacy Lock Test Passed: Raw Data Was Blocked!
               </div>
               {onDismissFirewallTest && (
                 <button
                   type="button"
                   onClick={onDismissFirewallTest}
-                  className="rounded border border-slate-700 bg-slate-900 px-2 py-0.5 text-xs text-slate-300 hover:bg-slate-800"
+                  className="rounded border border-rose-500/40 bg-slate-950 px-2 py-0.5 text-xs text-rose-200 hover:bg-rose-500/20"
                 >
                   Dismiss
                 </button>
               )}
             </div>
-            <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
+            <p className="mt-1.5 text-xs leading-relaxed text-rose-200/90">
               We tried sending your raw name, email, and salary. Both your browser and our server
               blocked it immediately.
             </p>
             <div className="mt-2.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-              <div className="rounded-lg border border-slate-800 bg-slate-900 p-2.5">
-                <div className="mb-1 text-xs font-semibold text-slate-200">
+              <div className="rounded-lg border border-rose-500/30 bg-slate-950 p-2.5">
+                <div className="mb-1 text-xs font-semibold text-rose-300">
                   1. Browser Blocked ({firewallTestResult.clientViolations.length} issues)
                 </div>
-                <ul className="max-h-24 space-y-0.5 overflow-y-auto text-[11px] text-slate-400">
+                <ul className="max-h-24 space-y-0.5 overflow-y-auto text-[11px] text-slate-300">
                   {firewallTestResult.clientViolations.slice(0, 4).map((v, i) => (
                     <li key={i}>• {v}</li>
                   ))}
                 </ul>
               </div>
-              <div className="rounded-lg border border-slate-800 bg-slate-900 p-2.5">
-                <div className="mb-1 text-xs font-semibold text-slate-200">
+              <div className="rounded-lg border border-rose-500/30 bg-slate-950 p-2.5">
+                <div className="mb-1 text-xs font-semibold text-rose-300">
                   2. Server Also Blocked (
                   {firewallTestResult.serverStatus
                     ? `HTTP ${firewallTestResult.serverStatus}`
                     : 'Offline'}
                   )
                 </div>
-                <p className="text-[11px] text-slate-400">{firewallTestResult.serverMessage}</p>
+                <p className="text-[11px] text-slate-300">{firewallTestResult.serverMessage}</p>
               </div>
             </div>
           </div>
@@ -190,7 +202,7 @@ export function ExecutionRouterPanel({
               What Stays Private vs. What Gets Sent
             </span>
             {minimizationStats && (
-              <span className="rounded border border-slate-700 bg-slate-950 px-2 py-0.5 text-xs font-medium text-emerald-400">
+              <span className="rounded border border-emerald-500/35 bg-emerald-500/10 px-2 py-0.5 text-xs font-semibold text-emerald-300">
                 {minimizationStats.reductionPercent}% smaller payload
               </span>
             )}
@@ -198,12 +210,12 @@ export function ExecutionRouterPanel({
 
           {viewMode === 'SIMPLE' ? (
             <div className="grid grid-cols-1 gap-2.5 xl:grid-cols-2">
-              <div className="rounded-xl border border-slate-800 bg-slate-950 p-3.5">
+              <div className="rounded-xl border border-rose-500/30 bg-slate-950 p-3.5">
                 <div className="mb-2.5 flex items-center justify-between border-b border-slate-800 pb-2">
-                  <span className="text-xs font-semibold text-slate-200">
+                  <span className="text-xs font-semibold text-rose-300">
                     Kept on Your Device (Never Sent)
                   </span>
-                  <Lock className="h-3.5 w-3.5 text-slate-400" />
+                  <Lock className="h-3.5 w-3.5 text-rose-400" />
                 </div>
                 <ul className="space-y-1.5 text-xs text-slate-300">
                   <li>
@@ -233,11 +245,11 @@ export function ExecutionRouterPanel({
 
               <div className="rounded-xl border border-emerald-500/35 bg-slate-950 p-3.5">
                 <div className="mb-2.5 flex items-center justify-between border-b border-slate-800 pb-2">
-                  <span className="flex items-center gap-1.5 text-xs font-semibold text-emerald-400">
+                  <span className="flex items-center gap-1.5 text-xs font-semibold text-emerald-300">
                     <CheckCircle2 className="h-3.5 w-3.5" />
                     Safe Summary Sent to Server
                   </span>
-                  <span className="text-[11px] font-medium text-slate-400">0 Private Info</span>
+                  <span className="text-[11px] font-semibold text-emerald-400">0 Private Info</span>
                 </div>
                 {minimizedPayload ? (
                   <ul className="space-y-1.5 text-xs text-slate-200">
@@ -276,23 +288,23 @@ export function ExecutionRouterPanel({
             </div>
           ) : (
             <div className="grid grid-cols-1 gap-2.5 xl:grid-cols-2">
-              <div className="rounded-xl border border-slate-800 bg-slate-950 p-3">
+              <div className="rounded-xl border border-rose-500/30 bg-slate-950 p-3">
                 <div className="mb-1.5 flex items-center justify-between border-b border-slate-800 pb-1.5">
-                  <span className="font-mono text-[11px] font-semibold text-slate-300">
+                  <span className="font-mono text-[11px] font-semibold text-rose-300">
                     RAW LOCAL VAULT (NEVER SENT)
                   </span>
                   <span className="font-mono text-[11px] text-slate-500">
                     {minimizationStats?.rawBytes ?? 0} B
                   </span>
                 </div>
-                <pre className="max-h-56 overflow-auto font-mono text-[11px] leading-relaxed text-slate-300">
+                <pre className="max-h-56 overflow-auto font-mono text-[11px] leading-relaxed text-rose-200/85">
                   {JSON.stringify(profile, null, 2)}
                 </pre>
               </div>
 
               <div className="rounded-xl border border-emerald-500/35 bg-slate-950 p-3">
                 <div className="mb-1.5 flex items-center justify-between border-b border-slate-800 pb-1.5">
-                  <span className="flex items-center gap-1 font-mono text-[11px] font-semibold text-emerald-400">
+                  <span className="flex items-center gap-1 font-mono text-[11px] font-semibold text-emerald-300">
                     <CheckCircle2 className="h-3 w-3" />
                     MINIMIZED WIRE PAYLOAD (0 PII)
                   </span>
@@ -300,7 +312,7 @@ export function ExecutionRouterPanel({
                     {minimizationStats?.outboundBytes ?? 0} B
                   </span>
                 </div>
-                <pre className="max-h-56 overflow-auto font-mono text-[11px] leading-relaxed text-emerald-300">
+                <pre className="max-h-56 overflow-auto font-mono text-[11px] leading-relaxed text-emerald-200">
                   {minimizedPayload
                     ? JSON.stringify(minimizedPayload, null, 2)
                     : '// Click Check My Plan to inspect minimized payload'}
@@ -323,33 +335,38 @@ export function ExecutionRouterPanel({
             Automatic Decisions: Where Each Task Runs
           </div>
           <div className="space-y-2">
-            {routingDecisions.map((decision) => (
-              <div
-                key={decision.taskId}
-                className="rounded-xl border border-slate-800 bg-slate-950 p-3"
-              >
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-1.5">
-                    {decision.target === 'LOCAL_ONLY' ? (
-                      <Lock className="h-3.5 w-3.5 text-emerald-400" />
-                    ) : decision.target === 'OFFLINE_DEFERRED' ? (
-                      <HardDriveDownload className="h-3.5 w-3.5 text-slate-300" />
-                    ) : (
-                      <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
-                    )}
-                    <span className="text-xs font-semibold text-slate-100">
-                      {decision.label}
+            {routingDecisions.map((decision) => {
+              const badge = TARGET_BADGE[decision.target];
+              return (
+                <div
+                  key={decision.taskId}
+                  className="rounded-xl border border-slate-800 bg-slate-950 p-3"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-1.5">
+                      {decision.target === 'LOCAL_ONLY' ? (
+                        <Lock className="h-3.5 w-3.5 text-emerald-400" />
+                      ) : decision.target === 'OFFLINE_DEFERRED' ? (
+                        <HardDriveDownload className="h-3.5 w-3.5 text-slate-300" />
+                      ) : (
+                        <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
+                      )}
+                      <span className="text-xs font-semibold text-slate-100">
+                        {decision.label}
+                      </span>
+                    </div>
+                    <span
+                      className={`rounded border px-2 py-0.5 text-[11px] font-medium ${badge.style}`}
+                    >
+                      {badge.label}
                     </span>
                   </div>
-                  <span className="rounded border border-slate-700 bg-slate-900 px-2 py-0.5 text-[11px] font-medium text-slate-300">
-                    {TARGET_LABELS[decision.target]}
-                  </span>
+                  <p className="mt-1.5 text-xs leading-relaxed text-slate-400">
+                    {decision.reason}
+                  </p>
                 </div>
-                <p className="mt-1.5 text-xs leading-relaxed text-slate-400">
-                  {decision.reason}
-                </p>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </div>

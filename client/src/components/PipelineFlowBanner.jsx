@@ -44,6 +44,7 @@ export function PipelineFlowBanner({
           ? `${privateCount} private fields (${escalatedCount} found in notes)`
           : `${privateCount} private fields kept local`,
       icon: ScanSearch,
+      tone: 'border-rose-500/35 bg-rose-500/10 text-rose-200',
       badge: 'On Device',
     },
     {
@@ -52,6 +53,9 @@ export function PipelineFlowBanner({
       title: 'Decide Where to Run',
       detail: `${localTaskCount} on your device · 1 ${isDeferred ? 'saved offline' : 'safe check'}`,
       icon: Cpu,
+      tone: isDeferred
+        ? 'border-slate-700 bg-slate-950 text-slate-200'
+        : 'border-emerald-500/35 bg-emerald-500/10 text-emerald-200',
       badge:
         effectiveConnectivity === 'ONLINE'
           ? 'Online'
@@ -65,6 +69,7 @@ export function PipelineFlowBanner({
       title: 'Calculate Privately',
       detail: `Debt ratio ${localMetrics.dtiPercent}% · Score ${localMetrics.localCreditScore}`,
       icon: Lock,
+      tone: 'border-emerald-500/35 bg-emerald-500/10 text-emerald-200',
       badge: vaultMeta?.encrypted ? 'Encrypted' : 'Private RAM',
     },
     {
@@ -75,6 +80,9 @@ export function PipelineFlowBanner({
         ? `${minimizationStats.fieldsStrippedCount} private fields hidden (-${minimizationStats.reductionPercent}% size)`
         : 'Ready to filter',
       icon: firewallTriggered ? ShieldAlert : ShieldCheck,
+      tone: firewallTriggered
+        ? 'border-rose-500/45 bg-rose-500/15 text-rose-100'
+        : 'border-emerald-500/35 bg-emerald-500/10 text-emerald-200',
       badge: firewallTriggered ? 'Leak Blocked' : '0 Private Info',
     },
     {
@@ -87,6 +95,9 @@ export function PipelineFlowBanner({
           ? `${queuedJobs.length} queued offline`
           : 'Building plan...',
       icon: isDeferred ? HardDriveDownload : report ? Layers : Server,
+      tone: isDeferred
+        ? 'border-slate-700 bg-slate-950 text-slate-200'
+        : 'border-emerald-500/35 bg-emerald-500/10 text-emerald-200',
       badge: isDeferred ? 'Cached Rules' : 'Ready',
     },
   ];
@@ -103,23 +114,23 @@ export function PipelineFlowBanner({
             How Your Data Is Protected (Live View)
           </span>
           {vaultMeta?.encrypted && (
-            <span className="rounded-full border border-slate-700 bg-slate-950 px-2.5 py-0.5 text-xs text-slate-300">
+            <span className="rounded-full border border-emerald-500/35 bg-emerald-500/10 px-2.5 py-0.5 text-xs text-emerald-300">
               Saved safely on this device (Encrypted)
             </span>
           )}
         </div>
 
-        {/* Simple Comparison */}
+        {/* Simple Red vs Green Comparison */}
         <div className="flex flex-wrap items-center gap-2.5 text-xs">
-          <div className="rounded-lg border border-slate-800 bg-slate-950 px-3 py-1.5 text-slate-300">
+          <div className="rounded-lg border border-rose-500/35 bg-rose-950/25 px-3 py-1.5">
             <span className="text-slate-400">Normal App: </span>
-            <span className="font-semibold text-slate-200">
+            <span className="font-semibold text-rose-300">
               Sends all {totalRawFields} private fields
             </span>
           </div>
-          <div className="rounded-lg border border-emerald-500/40 bg-slate-950 px-3 py-1.5 text-slate-200">
+          <div className="rounded-lg border border-emerald-500/40 bg-emerald-950/25 px-3 py-1.5">
             <span className="text-slate-400">DataShadow: </span>
-            <span className="font-semibold text-emerald-400">
+            <span className="font-semibold text-emerald-300">
               Sends 0 private fields ({strippedFields} kept on device)
             </span>
           </div>
@@ -131,19 +142,21 @@ export function PipelineFlowBanner({
           const Icon = stage.icon;
           return (
             <div key={stage.id} className="relative flex items-stretch">
-              <div className="flex w-full flex-col justify-between rounded-xl border border-slate-800 bg-slate-950 p-3.5">
+              <div
+                className={`flex w-full flex-col justify-between rounded-xl border p-3.5 transition ${stage.tone}`}
+              >
                 <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-1.5 text-slate-100">
-                    <Icon className="h-3.5 w-3.5 shrink-0 text-emerald-400" />
+                  <div className="flex items-center gap-1.5">
+                    <Icon className="h-3.5 w-3.5 shrink-0" />
                     <span className="text-xs font-semibold">
                       {stage.step}: {stage.title}
                     </span>
                   </div>
-                  <span className="rounded border border-slate-800 bg-slate-900 px-1.5 py-0.5 text-[11px] font-medium text-slate-300">
+                  <span className="rounded bg-slate-950/75 px-1.5 py-0.5 text-[11px] font-medium">
                     {stage.badge}
                   </span>
                 </div>
-                <div className="mt-2 text-xs text-slate-400">{stage.detail}</div>
+                <div className="mt-2 text-xs opacity-90">{stage.detail}</div>
               </div>
               {idx < stages.length - 1 && (
                 <ArrowRight className="mx-0.5 hidden h-3.5 w-3.5 shrink-0 self-center text-slate-600 lg:block" />

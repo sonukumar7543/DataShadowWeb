@@ -31,7 +31,7 @@ export function HeaderBar({
     <header className="sticky top-0 z-30 border-b border-slate-800 bg-slate-950/95 backdrop-blur-md">
       <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-700 bg-slate-900 text-emerald-400">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-emerald-500/40 bg-emerald-500/10 text-emerald-400">
             <ShieldCheck className="h-5 w-5" />
           </div>
           <div>
@@ -39,7 +39,7 @@ export function HeaderBar({
               <h1 className="text-lg font-bold tracking-tight text-slate-100">
                 DataShadow Web
               </h1>
-              <span className="rounded-full border border-slate-700 bg-slate-900 px-2.5 py-0.5 text-xs font-medium text-slate-300">
+              <span className="rounded-full border border-emerald-500/35 bg-emerald-500/10 px-2.5 py-0.5 text-xs font-semibold text-emerald-300">
                 Privacy-First App
               </span>
               <span
@@ -67,7 +67,7 @@ export function HeaderBar({
               onClick={() => onChangePrivacyMode('STRICT_ZERO_TRUST')}
               className={`flex items-center gap-1 rounded-md px-2.5 py-1 text-xs font-medium transition ${
                 privacyMode === 'STRICT_ZERO_TRUST'
-                  ? 'bg-slate-100 text-slate-950'
+                  ? 'bg-emerald-500/20 text-emerald-300 ring-1 ring-emerald-500/40'
                   : 'text-slate-400 hover:text-slate-200'
               }`}
             >
@@ -99,15 +99,19 @@ export function HeaderBar({
               { id: 'OFFLINE', label: 'Offline', Icon: WifiOff },
             ].map(({ id, label, Icon }) => {
               const active = (browserOnline ? simulatedConnectivity : 'OFFLINE') === id;
+              const activeStyles =
+                id === 'ONLINE'
+                  ? 'bg-emerald-500/20 text-emerald-300 ring-1 ring-emerald-500/40'
+                  : id === 'OFFLINE'
+                    ? 'bg-rose-500/20 text-rose-300 ring-1 ring-rose-500/40'
+                    : 'bg-slate-100 text-slate-950';
               return (
                 <button
                   key={id}
                   type="button"
                   onClick={() => onChangeConnectivity(id)}
                   className={`flex items-center gap-1 rounded-md px-2.5 py-1 text-xs font-medium transition ${
-                    active
-                      ? 'bg-slate-100 text-slate-950'
-                      : 'text-slate-400 hover:text-slate-200'
+                    active ? activeStyles : 'text-slate-400 hover:text-slate-200'
                   }`}
                 >
                   <Icon className="h-3 w-3" />
@@ -120,7 +124,7 @@ export function HeaderBar({
           {/* Saved Offline Counter */}
           {queuedJobs.length > 0 && (
             <div className="flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs text-slate-200">
-              <DatabaseZap className="h-3.5 w-3.5 text-slate-300" />
+              <DatabaseZap className="h-3.5 w-3.5 text-emerald-400" />
               <span>
                 Saved Offline: <strong>{queuedJobs.length}</strong>
               </span>
@@ -128,7 +132,7 @@ export function HeaderBar({
                 <button
                   type="button"
                   onClick={onFlushQueue}
-                  className="ml-1 rounded bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-950 hover:bg-white"
+                  className="ml-1 rounded bg-emerald-500/20 px-2 py-0.5 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/30"
                 >
                   Send Now
                 </button>
@@ -153,9 +157,9 @@ export function HeaderBar({
             type="button"
             onClick={onTestFirewall}
             title="Try sending raw private info to prove our privacy lock blocks it"
-            className="flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-slate-600 hover:bg-slate-800"
+            className="flex items-center gap-1.5 rounded-lg border border-rose-500/40 bg-rose-500/10 px-3 py-1.5 text-xs font-semibold text-rose-200 transition hover:bg-rose-500/20"
           >
-            <ShieldAlert className="h-3.5 w-3.5 text-slate-300" />
+            <ShieldAlert className="h-3.5 w-3.5" />
             Test Privacy Block
           </button>
 

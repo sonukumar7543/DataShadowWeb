@@ -62,7 +62,7 @@ export function ReconstructedOutputPanel({
             onClick={() => setActiveTab('RECONSTRUCTED')}
             className={`rounded-md px-2.5 py-1 text-xs font-medium transition ${
               activeTab === 'RECONSTRUCTED'
-                ? 'bg-slate-100 text-slate-950'
+                ? 'bg-emerald-500/20 text-emerald-300'
                 : 'text-slate-400 hover:text-slate-200'
             }`}
           >
@@ -73,7 +73,7 @@ export function ReconstructedOutputPanel({
             onClick={() => setActiveTab('AUDIT')}
             className={`flex items-center gap-1 rounded-md px-2.5 py-1 text-xs font-medium transition ${
               activeTab === 'AUDIT'
-                ? 'bg-slate-100 text-slate-950'
+                ? 'bg-emerald-500/20 text-emerald-300'
                 : 'text-slate-400 hover:text-slate-200'
             }`}
           >
@@ -93,7 +93,7 @@ export function ReconstructedOutputPanel({
             </div>
           ) : (
             <>
-              <div className="rounded-xl border border-emerald-500/35 bg-slate-950 p-4">
+              <div className="rounded-xl border border-emerald-500/35 bg-emerald-950/20 p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <Sparkles className="h-4 w-4 text-emerald-400" />
@@ -101,15 +101,21 @@ export function ReconstructedOutputPanel({
                       {report.applicantGreeting}
                     </h3>
                   </div>
-                  <span className="rounded border border-slate-700 bg-slate-900 px-2 py-0.5 text-[11px] font-medium text-slate-300">
+                  <span
+                    className={`rounded border px-2 py-0.5 text-[11px] font-medium ${
+                      report.evaluationSource === 'REMOTE_ZERO_PII'
+                        ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300'
+                        : 'border-slate-700 bg-slate-900 text-slate-300'
+                    }`}
+                  >
                     {report.evaluationSource === 'REMOTE_ZERO_PII'
                       ? 'Live Safe Rates'
                       : 'Offline Cached Rules'}
                   </span>
                 </div>
-                <p className="mt-1.5 text-xs leading-relaxed text-slate-400">
+                <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
                   Your name and exact loan amount were combined{' '}
-                  <strong className="text-slate-200">only inside your browser</strong> using
+                  <strong className="text-emerald-300">only inside your browser</strong> using
                   general interest rates from the server.
                 </p>
               </div>
@@ -158,7 +164,7 @@ export function ReconstructedOutputPanel({
                       className={`mt-1 font-mono text-sm font-bold ${
                         report.exactPostLoanDisposable >= 0
                           ? 'text-emerald-400'
-                          : 'text-slate-200'
+                          : 'text-rose-400'
                       }`}
                     >
                       {formatMoney(report.currency, report.exactPostLoanDisposable)}
@@ -307,7 +313,7 @@ export function ReconstructedOutputPanel({
               <button
                 type="button"
                 onClick={onClearAudit}
-                className="flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs text-slate-300 hover:bg-slate-800"
+                className="flex items-center gap-1 rounded-lg border border-rose-500/35 bg-rose-500/10 px-2.5 py-1.5 text-xs text-rose-300 hover:bg-rose-500/20"
               >
                 <Trash2 className="h-3 w-3" />
                 Clear
@@ -329,22 +335,22 @@ export function ReconstructedOutputPanel({
                     key={entry.id}
                     className={`rounded-xl border p-3.5 ${
                       passed
-                        ? 'border-slate-800 bg-slate-950'
-                        : 'border-slate-700 bg-slate-950'
+                        ? 'border-emerald-500/25 bg-slate-950'
+                        : 'border-rose-500/35 bg-rose-950/20'
                     }`}
                   >
                     <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-1.5">
                         <ShieldCheck
                           className={`h-3.5 w-3.5 ${
-                            passed ? 'text-emerald-400' : 'text-slate-400'
+                            passed ? 'text-emerald-400' : 'text-rose-400'
                           }`}
                         />
                         <span
                           className={`rounded border px-2 py-0.5 text-[11px] font-semibold ${
                             passed
-                              ? 'border-emerald-500/40 bg-slate-900 text-emerald-400'
-                              : 'border-slate-700 bg-slate-900 text-slate-200'
+                              ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300'
+                              : 'border-rose-500/40 bg-rose-500/15 text-rose-300'
                           }`}
                         >
                           {passed ? 'SAFE — NO PRIVATE DATA' : 'BLOCKED — PRIVATE DATA REJECTED'}
@@ -359,7 +365,7 @@ export function ReconstructedOutputPanel({
                     </div>
 
                     {entry.rejectionReasons && entry.rejectionReasons.length > 0 && (
-                      <ul className="mb-2 space-y-0.5 text-xs text-slate-300">
+                      <ul className="mb-2 space-y-0.5 text-xs text-rose-300">
                         {entry.rejectionReasons.slice(0, 4).map((reason, idx) => (
                           <li key={idx}>• {reason}</li>
                         ))}
