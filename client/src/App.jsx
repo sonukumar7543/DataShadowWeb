@@ -1,3 +1,5 @@
+import { useState } from 'react';
+import { Info, X } from 'lucide-react';
 import { ExecutionRouterPanel } from './components/ExecutionRouterPanel.jsx';
 import { HeaderBar } from './components/HeaderBar.jsx';
 import { PipelineFlowBanner } from './components/PipelineFlowBanner.jsx';
@@ -13,6 +15,8 @@ const BANNER_STYLES = {
 };
 
 export function App() {
+  const [showGuide, setShowGuide] = useState(true);
+
   const {
     profile,
     setProfile,
@@ -64,12 +68,61 @@ export function App() {
         queuedJobs={queuedJobs}
         cachedPolicyVersion={cachedPolicyVersion}
         isRunning={isRunning}
+        showGuide={showGuide}
+        onToggleGuide={() => setShowGuide((prev) => !prev)}
         onRunPipeline={() => void runPipeline()}
         onTestFirewall={() => void testFirewallViolation()}
         onFlushQueue={() => void flushOfflineQueue()}
       />
 
-      <main className="mx-auto max-w-[1600px] space-y-4 px-4 py-4 sm:px-6">
+      <main className="mx-auto max-w-[1480px] space-y-5 px-4 py-5 sm:px-6">
+        {showGuide && (
+          <section className="rounded-2xl border border-sky-500/30 bg-sky-950/20 p-4">
+            <div className="flex items-start justify-between gap-3">
+              <div className="flex items-start gap-2.5">
+                <Info className="mt-0.5 h-4 w-4 shrink-0 text-sky-400" />
+                <div className="space-y-2">
+                  <div className="text-sm font-semibold text-slate-100">
+                    New here? How DataShadow protects your personal data in 3 simple steps:
+                  </div>
+                  <div className="grid grid-cols-1 gap-2.5 text-xs text-slate-300 md:grid-cols-3">
+                    <div className="rounded-xl border border-slate-800/80 bg-slate-950/60 p-3">
+                      <span className="font-semibold text-emerald-300">1. Enter or pick a profile (Left)</span>
+                      <p className="mt-1 leading-relaxed text-slate-400">
+                        Your name, ID, email, phone, and exact income stay on your device. Try typing
+                        an email or phone number into Notes to see it get flagged automatically.
+                      </p>
+                    </div>
+                    <div className="rounded-xl border border-slate-800/80 bg-slate-950/60 p-3">
+                      <span className="font-semibold text-sky-300">2. Click &ldquo;Check My Plan&rdquo; (Middle)</span>
+                      <p className="mt-1 leading-relaxed text-slate-400">
+                        Your browser calculates your credit score and debt ratio locally, hides exact
+                        numbers into safe ranges, and blocks any private data from leaving.
+                      </p>
+                    </div>
+                    <div className="rounded-xl border border-slate-800/80 bg-slate-950/60 p-3">
+                      <span className="font-semibold text-amber-300">3. View Plan &amp; Server Proof (Right)</span>
+                      <p className="mt-1 leading-relaxed text-slate-400">
+                        Get your exact monthly loan payment built on your device, and open{' '}
+                        <strong className="text-slate-200">What Server Saw</strong> to verify zero
+                        private details ever reached the server.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <button
+                type="button"
+                aria-label="Hide guide"
+                onClick={() => setShowGuide(false)}
+                className="rounded-lg p-1 text-slate-400 hover:bg-slate-800 hover:text-slate-200"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+          </section>
+        )}
+
         {statusBanner && (
           <div
             className={`rounded-xl border px-4 py-2.5 text-xs font-medium ${
@@ -92,7 +145,7 @@ export function App() {
           firewallTestResult={firewallTestResult}
         />
 
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <ProfileVaultPanel
               profile={profile}

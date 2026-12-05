@@ -17,6 +17,20 @@ function formatMoney(currency, amount) {
   })}`;
 }
 
+const TIER_LABELS = {
+  PRIME_PLUS: 'Best Tier (Prime+)',
+  PRIME: 'Strong Tier (Prime)',
+  NEAR_PRIME: 'Standard Tier (Near-Prime)',
+  SUBPRIME_REVIEW: 'Needs Review',
+};
+
+const BAND_LABELS = {
+  LOW_UNDER_15: 'Low Debt (<15%)',
+  MODERATE_15_30: 'Moderate Debt (15–30%)',
+  ELEVATED_30_45: 'High Debt (30–45%)',
+  HIGH_OVER_45: 'Very High Debt (>45%)',
+};
+
 export function ReconstructedOutputPanel({
   report,
   serverEvaluation,
@@ -29,12 +43,17 @@ export function ReconstructedOutputPanel({
 
   return (
     <section className="flex flex-col rounded-2xl border border-slate-800/90 bg-slate-900/65 shadow-xl">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 px-4 py-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 px-4 py-3.5">
         <div className="flex items-center gap-2">
           <Layers className="h-4 w-4 text-emerald-400" />
-          <h2 className="text-sm font-semibold text-slate-100">
-            3. Client Reconstruction &amp; Server Audit
-          </h2>
+          <div>
+            <h2 className="text-sm font-semibold text-slate-100">
+              3. Your Loan Plan &amp; Server Proof
+            </h2>
+            <p className="text-[11px] text-slate-400">
+              Personalized locally — verify zero private data on server
+            </p>
+          </div>
         </div>
 
         <div className="flex items-center rounded-lg border border-slate-800 bg-slate-950 p-0.5">
@@ -47,7 +66,7 @@ export function ReconstructedOutputPanel({
                 : 'text-slate-400 hover:text-slate-200'
             }`}
           >
-            Reconstructed Plan
+            My Loan Plan
           </button>
           <button
             type="button"
@@ -58,8 +77,8 @@ export function ReconstructedOutputPanel({
                 : 'text-slate-400 hover:text-slate-200'
             }`}
           >
-            Server Audit Proof
-            <span className="rounded bg-slate-800 px-1 font-mono text-[10px] text-slate-200">
+            What Server Saw
+            <span className="rounded bg-slate-800 px-1.5 font-mono text-[10px] text-slate-200">
               {auditLog.length}
             </span>
           </button>
@@ -70,7 +89,7 @@ export function ReconstructedOutputPanel({
         <div className="space-y-4 p-4">
           {!report ? (
             <div className="rounded-xl border border-slate-800 bg-slate-950/60 p-6 text-center text-xs text-slate-400">
-              Click <strong>Run Pipeline</strong> to generate your zero-trust reconstructed plan.
+              Click <strong>Check My Plan</strong> to build your private loan plan.
             </div>
           ) : (
             <>
@@ -83,68 +102,64 @@ export function ReconstructedOutputPanel({
                     </h3>
                   </div>
                   <span
-                    className={`rounded border px-2 py-0.5 font-mono text-[10px] font-semibold ${
+                    className={`rounded border px-2 py-0.5 text-[10px] font-semibold ${
                       report.evaluationSource === 'REMOTE_ZERO_PII'
                         ? 'border-sky-500/40 bg-sky-500/15 text-sky-300'
                         : 'border-amber-500/40 bg-amber-500/15 text-amber-300'
                     }`}
                   >
-                    {report.evaluationSource}
+                    {report.evaluationSource === 'REMOTE_ZERO_PII'
+                      ? 'Live Safe Rates'
+                      : 'Offline Cached Rules'}
                   </span>
                 </div>
-                <p className="mt-1.5 text-[11px] text-slate-300">
-                  Applicant name, exact loan amount, and exact cashflow were merged{' '}
-                  <strong className="text-emerald-300">exclusively in browser memory</strong>{' '}
-                  with generic policy vectors from the server.
+                <p className="mt-1.5 text-[11px] leading-relaxed text-slate-300">
+                  Your name and exact loan amount were combined{' '}
+                  <strong className="text-emerald-300">only inside your browser</strong> using
+                  general interest rates from the server.
                 </p>
               </div>
 
               <div className="grid grid-cols-2 gap-2.5">
                 <div className="rounded-xl border border-slate-800 bg-slate-950/75 p-3">
-                  <div className="flex items-center justify-between text-[10px] uppercase tracking-wider text-slate-400">
-                    <span>Policy Tier</span>
-                    <span className="font-mono text-sky-400">SERVER VECTOR</span>
-                  </div>
-                  <div className="mt-1 font-mono text-base font-bold text-sky-300">
-                    {report.policyTier}
+                  <div className="text-[11px] text-slate-400">Interest Rate Tier</div>
+                  <div className="mt-1 text-sm font-bold text-sky-300">
+                    {TIER_LABELS[report.policyTier] ?? report.policyTier}
                   </div>
                   <div className="mt-0.5 text-[11px] text-slate-400">
-                    APR {report.aprRange.min}% – {report.aprRange.max}% (mid {report.midApr}%)
+                    Rate: {report.aprRange.min}% – {report.aprRange.max}% (avg {report.midApr}%)
                   </div>
                 </div>
 
                 <div className="rounded-xl border border-slate-800 bg-slate-950/75 p-3">
-                  <div className="flex items-center justify-between text-[10px] uppercase tracking-wider text-slate-400">
-                    <span>Local Grade</span>
-                    <span className="font-mono text-emerald-400">LOCAL MEMORY</span>
-                  </div>
-                  <div className="mt-1 font-mono text-base font-bold text-emerald-300">
-                    {report.localCreditScore} ({report.localRiskGrade})
+                  <div className="text-[11px] text-slate-400">Your Device Score</div>
+                  <div className="mt-1 text-sm font-bold text-emerald-300">
+                    {report.localCreditScore}/850 ({report.localRiskGrade})
                   </div>
                   <div className="mt-0.5 text-[11px] text-slate-400">
-                    Peer rank: {report.peerPercentile}th percentile
+                    Better than {report.peerPercentile}% of peers
                   </div>
                 </div>
               </div>
 
               <div className="rounded-xl border border-slate-800 bg-slate-950/70 p-3">
                 <div className="mb-2 flex items-center justify-between">
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                    Exact Personalized Repayment Breakdown
+                  <span className="text-xs font-semibold text-slate-200">
+                    Your Monthly Payment Summary
                   </span>
-                  <span className="font-mono text-[10px] text-emerald-300">
-                    Reconstructed Locally
+                  <span className="text-[10px] font-medium text-emerald-300">
+                    Calculated on your device
                   </span>
                 </div>
                 <div className="grid grid-cols-2 gap-2 text-xs">
                   <div className="rounded-lg bg-slate-900/90 p-2.5">
-                    <div className="text-[10px] text-slate-400">Estimated Monthly EMI</div>
+                    <div className="text-[11px] text-slate-400">Monthly Payment (EMI)</div>
                     <div className="mt-0.5 font-mono font-bold text-slate-100">
                       {formatMoney(report.currency, report.exactEstimatedMonthlyEmi)}
                     </div>
                   </div>
                   <div className="rounded-lg bg-slate-900/90 p-2.5">
-                    <div className="text-[10px] text-slate-400">Post-Loan Disposable/mo</div>
+                    <div className="text-[11px] text-slate-400">Money Left Over / mo</div>
                     <div
                       className={`mt-0.5 font-mono font-bold ${
                         report.exactPostLoanDisposable >= 0
@@ -156,22 +171,22 @@ export function ReconstructedOutputPanel({
                     </div>
                   </div>
                   <div className="rounded-lg bg-slate-900/90 p-2.5">
-                    <div className="text-[10px] text-slate-400">Exact Total Interest</div>
+                    <div className="text-[11px] text-slate-400">Total Interest Cost</div>
                     <div className="mt-0.5 font-mono font-bold text-slate-100">
                       {formatMoney(report.currency, report.exactTotalInterest)}
                     </div>
                   </div>
                   <div className="rounded-lg bg-slate-900/90 p-2.5">
-                    <div className="text-[10px] text-slate-400">Debt Reduction Target</div>
+                    <div className="text-[11px] text-slate-400">Debt Goal</div>
                     <div className="mt-0.5 font-mono font-bold text-amber-300">
                       {report.debtReductionTargetAmount > 0
-                        ? `${formatMoney(report.currency, report.debtReductionTargetAmount)}/mo`
-                        : 'On Target'}
+                        ? `Cut ${formatMoney(report.currency, report.debtReductionTargetAmount)}/mo`
+                        : 'Already Healthy'}
                     </div>
                   </div>
                 </div>
                 <div className="mt-2.5 text-[11px] text-slate-300">
-                  <span className="text-slate-400">Underwriting Signal: </span>
+                  <span className="text-slate-400">Approval Outlook: </span>
                   {report.approvalLikelihood}
                 </div>
               </div>
@@ -179,10 +194,10 @@ export function ReconstructedOutputPanel({
               <div className="rounded-xl border border-slate-800 bg-slate-950/70 p-3">
                 <div className="mb-1.5 flex items-center justify-between text-xs">
                   <span className="font-medium text-slate-300">
-                    Macro Peer Benchmark Standing
+                    How You Compare to Others
                   </span>
-                  <span className="font-mono font-bold text-sky-300">
-                    Top {100 - report.peerPercentile}% ({report.peerPercentile}th pct)
+                  <span className="font-bold text-sky-300">
+                    Top {100 - report.peerPercentile}%
                   </span>
                 </div>
                 <div className="h-2 w-full overflow-hidden rounded-full bg-slate-800">
@@ -193,11 +208,8 @@ export function ReconstructedOutputPanel({
                 </div>
                 {serverEvaluation && (
                   <div className="mt-3 space-y-1.5">
-                    <div className="flex items-center justify-between text-[10px] uppercase tracking-wider text-slate-400">
-                      <span>Macro DTI Band vs Avg APR Curve</span>
-                      <span className="font-mono text-sky-300">
-                        Active: {minimizedPayload?.dtiBucket ?? '—'}
-                      </span>
+                    <div className="flex items-center justify-between text-[11px] text-slate-400">
+                      <span>Typical Interest Rates by Debt Level</span>
                     </div>
                     <div className="space-y-1.5">
                       {serverEvaluation.benchmarkCurve.map((pt) => {
@@ -205,7 +217,7 @@ export function ReconstructedOutputPanel({
                         const widthPct = Math.min(100, Math.round((pt.avgApr / 24) * 100));
                         return (
                           <div key={pt.band} className="space-y-0.5">
-                            <div className="flex items-center justify-between font-mono text-[10px]">
+                            <div className="flex items-center justify-between text-[11px]">
                               <span
                                 className={
                                   isActiveBand
@@ -213,14 +225,14 @@ export function ReconstructedOutputPanel({
                                     : 'text-slate-400'
                                 }
                               >
-                                {pt.band} {isActiveBand ? '← YOU' : ''}
+                                {BAND_LABELS[pt.band] ?? pt.band} {isActiveBand ? '← YOU' : ''}
                               </span>
                               <span
                                 className={
                                   isActiveBand ? 'font-bold text-emerald-300' : 'text-slate-300'
                                 }
                               >
-                                {pt.avgApr}% APR
+                                {pt.avgApr}% avg
                               </span>
                             </div>
                             <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
@@ -242,7 +254,7 @@ export function ReconstructedOutputPanel({
               <div className="space-y-2 rounded-xl border border-slate-800 bg-slate-950/70 p-3">
                 <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-200">
                   <FileCheck2 className="h-3.5 w-3.5 text-emerald-400" />
-                  Personalized Action Plan
+                  Recommended Next Steps
                 </div>
                 <ul className="space-y-1.5 text-[11px] leading-relaxed text-slate-300">
                   {report.recommendations.map((rec, i) => (
@@ -254,8 +266,8 @@ export function ReconstructedOutputPanel({
                 </ul>
                 {report.macroRiskFlags.length > 0 && (
                   <div className="border-t border-slate-800 pt-2">
-                    <div className="mb-1 font-mono text-[10px] uppercase text-slate-400">
-                      Regional Macro Flags (Non-PII)
+                    <div className="mb-1 text-[10px] font-semibold uppercase text-slate-400">
+                      Regional &amp; General Notes
                     </div>
                     <div className="flex flex-wrap gap-1">
                       {report.macroRiskFlags.map((flag, i) => (
@@ -280,10 +292,10 @@ export function ReconstructedOutputPanel({
               <Server className="h-4 w-4 text-sky-400" />
               <div>
                 <div className="text-xs font-semibold text-slate-100">
-                  Live Server Audit Inspector (`/api/audit-log`)
+                  Live Proof: Everything the Server Received
                 </div>
                 <div className="text-[11px] text-slate-400">
-                  Exact payloads stored by the remote backend — zero raw PII ever arrives.
+                  Notice your name, ID, email, and exact salary are completely missing here.
                 </div>
               </div>
             </div>
@@ -302,15 +314,15 @@ export function ReconstructedOutputPanel({
                 className="flex items-center gap-1 rounded-lg border border-rose-500/30 bg-rose-500/10 px-2.5 py-1 text-[11px] text-rose-300 hover:bg-rose-500/20"
               >
                 <Trash2 className="h-3 w-3" />
-                Reset
+                Clear
               </button>
             </div>
           </div>
 
           {auditLog.length === 0 ? (
             <div className="rounded-xl border border-slate-800 bg-slate-950/60 p-6 text-center text-xs text-slate-400">
-              No server audit entries yet. Run the pipeline while <strong>Online</strong> to
-              inspect the exact zero-PII payload recorded by the server.
+              No server logs yet. Click <strong>Check My Plan</strong> while <strong>Online</strong>{' '}
+              to see the exact anonymous summary received by the server.
             </div>
           ) : (
             <div className="max-h-[600px] space-y-2.5 overflow-y-auto pr-1">
@@ -333,13 +345,13 @@ export function ReconstructedOutputPanel({
                           }`}
                         />
                         <span
-                          className={`rounded border px-1.5 py-0.5 font-mono text-[10px] font-semibold ${
+                          className={`rounded border px-1.5 py-0.5 text-[10px] font-semibold ${
                             passed
                               ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300'
                               : 'border-rose-500/40 bg-rose-500/15 text-rose-300'
                           }`}
                         >
-                          {entry.firewallStatus}
+                          {passed ? 'SAFE — NO PRIVATE DATA' : 'BLOCKED — PRIVATE DATA REJECTED'}
                         </span>
                         <span className="font-mono text-[10px] text-slate-400">
                           {entry.payloadBytes}B
@@ -351,7 +363,7 @@ export function ReconstructedOutputPanel({
                     </div>
 
                     {entry.rejectionReasons && entry.rejectionReasons.length > 0 && (
-                      <ul className="mb-2 space-y-0.5 font-mono text-[10px] text-rose-300">
+                      <ul className="mb-2 space-y-0.5 text-[10px] text-rose-300">
                         {entry.rejectionReasons.slice(0, 4).map((reason, idx) => (
                           <li key={idx}>• {reason}</li>
                         ))}

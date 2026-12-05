@@ -152,7 +152,7 @@ export function useDataShadow() {
       }
       setStatusBanner({
         tone: 'emerald',
-        text: `Auto-flushed ${flushedCount} queued minimized payload${flushedCount === 1 ? '' : 's'} from IndexedDB to zero-PII server.`,
+        text: `Back online! Automatically sent ${flushedCount} saved anonymous check${flushedCount === 1 ? '' : 's'} to the server.`,
       });
     }
   }, [effectiveConnectivity, localMetrics, profile, refreshAuditLog]);
@@ -212,7 +212,7 @@ export function useDataShadow() {
             await refreshAuditLog();
             setStatusBanner({
               tone: 'emerald',
-              text: `Pipeline complete: stripped ${stats.fieldsStrippedCount} raw fields (${stats.reductionPercent}% byte reduction) and reconstructed personalized plan via Zero-PII server.`,
+              text: `Done! Kept ${stats.fieldsStrippedCount} private fields on your device (${stats.reductionPercent}% smaller payload) and built your loan plan.`,
             });
           } catch {
             await enqueueOfflineJob(minimized);
@@ -230,7 +230,7 @@ export function useDataShadow() {
             );
             setStatusBanner({
               tone: 'amber',
-              text: 'Server unreachable: evaluated locally with cached policy bundle & queued minimized payload in IndexedDB.',
+              text: 'Server unreachable right now — built your plan using offline rules and saved the anonymous summary to send later.',
             });
           }
         } else {
@@ -250,7 +250,7 @@ export function useDataShadow() {
           );
           setStatusBanner({
             tone: 'amber',
-            text: `Offline/Restricted resilience active: computed locally from cached policy (${cached.bundle.version}) and queued minimized payload (${stats.outboundBytes}B) in IndexedDB.`,
+            text: `Offline mode active: built your loan plan locally using cached rules (v${cached.bundle.version}) and saved the ${stats.outboundBytes}B summary to send when online.`,
           });
         }
       } catch (err) {
@@ -325,7 +325,7 @@ export function useDataShadow() {
 
     setStatusBanner({
       tone: 'rose',
-      text: `Zero-Trust Firewall Verification Passed: Client blocked ${clientViolations.length} raw PII violations${serverStatus ? ` & Server rejected with HTTP ${serverStatus}` : ''}.`,
+      text: `Privacy Lock Passed: Browser blocked ${clientViolations.length} private fields before sending${serverStatus ? ` and Server also rejected it (HTTP ${serverStatus})` : ''}.`,
     });
   }, [effectiveConnectivity, profile, refreshAuditLog]);
 

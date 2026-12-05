@@ -17,15 +17,16 @@ import { ProfileVaultPanel } from '../components/ProfileVaultPanel.jsx';
 import { ReconstructedOutputPanel } from '../components/ReconstructedOutputPanel.jsx';
 
 describe('Client Glass-Box UI Components', () => {
-  it('renders App root shell cleanly', () => {
+  it('renders App root shell with 3-step beginner guide cleanly', () => {
     const html = renderToStaticMarkup(<App />);
     expect(html).toContain('DataShadow Web');
-    expect(html).toContain('1. Local Vault &amp; Classifier');
-    expect(html).toContain('2. Execution Router &amp; Wire Minimization');
-    expect(html).toContain('3. Client Reconstruction &amp; Server Audit');
+    expect(html).toContain('New here? How DataShadow protects your personal data in 3 simple steps:');
+    expect(html).toContain('1. Your Private Details');
+    expect(html).toContain('2. Privacy Filter &amp; What Gets Sent');
+    expect(html).toContain('3. Your Loan Plan &amp; Server Proof');
   });
 
-  it('renders ProfileVaultPanel with live escalation badges and vault encryption status', () => {
+  it('renders ProfileVaultPanel with plain-English privacy badges and scanner alerts', () => {
     const profile = DEMO_PERSONAS[0].profile;
     const classified = classifyProfile(profile);
 
@@ -45,15 +46,15 @@ describe('Client Glass-Box UI Components', () => {
       />,
     );
 
-    expect(html).toContain('IndexedDB Vault Encrypted at Rest');
+    expect(html).toContain('Saved securely in your browser (Encrypted)');
     expect(html).toContain('AES-GCM-256');
-    expect(html).toContain('CRITICAL_PII');
-    expect(html).toContain('ESCALATED');
-    expect(html).toContain('EMAIL_PATTERN');
-    expect(html).toContain('PAN_PATTERN');
+    expect(html).toContain('Never Shared');
+    expect(html).toContain('Auto-Protected');
+    expect(html).toContain('Email Address');
+    expect(html).toContain('Indian PAN ID');
   });
 
-  it('renders ExecutionRouterPanel with Wire Diff and Firewall Violation Proof', async () => {
+  it('renders ExecutionRouterPanel with Simple Summary comparison and Privacy Lock Proof', async () => {
     const profile = DEMO_PERSONAS[0].profile;
     const classified = classifyProfile(profile);
     const localMetrics = computeLocalMetrics(profile);
@@ -80,14 +81,16 @@ describe('Client Glass-Box UI Components', () => {
       />,
     );
 
-    expect(html).toContain('Zero-Trust Firewall Violation Test: BLOCKED AS EXPECTED');
+    expect(html).toContain('Privacy Lock Test Passed: Raw Data Was Blocked!');
     expect(html).toContain('HTTP 400');
-    expect(html).toContain('RAW LOCAL VAULT (NEVER SENT)');
-    expect(html).toContain('MINIMIZED WIRE PAYLOAD (0 PII)');
-    expect(html).toContain(`-${stats.reductionPercent}% Wire Bytes`);
+    expect(html).toContain('Kept on Your Device (Never Sent)');
+    expect(html).toContain('Safe Summary Sent to Server');
+    expect(html).toContain(`${stats.reductionPercent}% smaller payload`);
+    expect(html).toContain('Simple View');
+    expect(html).toContain('Technical JSON');
   });
 
-  it('renders ReconstructedOutputPanel with exact local EMI and server policy tier', async () => {
+  it('renders ReconstructedOutputPanel with plain-English payment plan and tier', async () => {
     const profile = DEMO_PERSONAS[0].profile;
     const localMetrics = computeLocalMetrics(profile);
     const minimized = await minimizePayload(profile, localMetrics, 'STRICT_ZERO_TRUST');
@@ -106,8 +109,8 @@ describe('Client Glass-Box UI Components', () => {
     );
 
     expect(html).toContain('Zero-Trust Financial Plan for Aarav');
-    expect(html).toContain(evaluation.policyTier);
-    expect(html).toContain('Estimated Monthly EMI');
-    expect(html).toContain('Personalized Action Plan');
+    expect(html).toContain('Best Tier (Prime+)');
+    expect(html).toContain('Monthly Payment (EMI)');
+    expect(html).toContain('Recommended Next Steps');
   });
 });
