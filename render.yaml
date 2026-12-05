@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: datashadow-web
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: "true"
+      - key: ALLOW_AUDIT_RESET
+        value: "true"

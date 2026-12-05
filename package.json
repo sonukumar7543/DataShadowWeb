@@ -1,0 +1,24 @@
+{
+  "name": "datashadow-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "DataShadow Web: Zero-Trust Personal Data Architecture (SNH-WD-03) - JavaScript Edition",
+  "workspaces": [
+    "shared",
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently -n SERVER,CLIENT -c cyan,magenta \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w client",
+    "start": "node server/src/index.js",
+    "start:prod": "node -e \"process.env.NODE_ENV='production'; import('./server/src/index.js')\"",
+    "test": "vitest run",
+    "check": "node --check shared/src/index.js && node --check server/src/index.js && node --check server/src/app.js"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "vitest": "^3.0.5"
+  }
+}
